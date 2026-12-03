@@ -8,7 +8,7 @@ GROUPS = ["group-1", "group-2", "group-3", "group-4"]
 
 
 def parse_date(value):
-    #Перевіряє календарну дату та точний формат
+    # Перевіряє календарну дату та точний формат
     try:
         result = date.fromisoformat(value)
     except ValueError:
@@ -18,7 +18,7 @@ def parse_date(value):
 
 
 def clean_data(raw):
-    #Очищає записи та обчислює показники якості
+    # Очищає записи та обчислює показники якості
     data = raw.copy()
 
     for column in ["record_id", "group", "x", "y"]:
@@ -71,7 +71,7 @@ def clean_data(raw):
 
 
 def group_summary(clean, threshold):
-    #Створює статистику для кожної групи
+    # Створює статистику для кожної групи
     data = clean.copy()
 
     data["above"] = data["y"].notna() & (data["y"] >= threshold)
@@ -100,7 +100,7 @@ def group_summary(clean, threshold):
 
 
 def numpy_summary(clean):
-    #Обчислює середнє та стандартне відхилення
+    # Обчислює середнє та стандартне відхилення
     values = clean.loc[clean["y"].notna(), "y"].to_numpy(dtype=float)
 
     if values.size == 0:
@@ -122,7 +122,7 @@ def numpy_summary(clean):
 
 
 def correlation(data):
-    #Обчислює кореляцію Пірсона для повних пар
+    # Обчислює кореляцію Пірсона для повних пар
     pairs = data.loc[data["x"].notna() & data["y"].notna(), ["x", "y"]]
 
     count = len(pairs)
@@ -159,7 +159,7 @@ def correlation(data):
 
 
 def build_summary(clean, quality, variant, threshold):
-    #Формує підсумковий звіт
+    # Формує підсумковий звіт
     return {
         "variant": variant,
         "threshold": threshold,

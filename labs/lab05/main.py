@@ -13,7 +13,7 @@ THRESHOLD = 400
 
 
 def load_data(input_dir):
-    #Читає дві сторінки у визначеному порядку
+    # Читає дві сторінки у визначеному порядку
     records = []
 
     for filename in ("page_1.html", "page_2.html"):

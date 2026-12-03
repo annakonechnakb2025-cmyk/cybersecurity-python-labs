@@ -2,7 +2,7 @@ from bs4 import BeautifulSoup
 
 
 def get_text(card, selector):
-    #Отримує текст елемента або порожній рядок
+    # Отримує текст елемента або порожній рядок
     element = card.select_one(selector)
 
     if element is None:
@@ -12,7 +12,7 @@ def get_text(card, selector):
 
 
 def parse_page(html, source_file):
-    #Перетворює HTML-сторінку на список первинних записів
+    # Перетворює HTML-сторінку на список первинних записів
     soup = BeautifulSoup(html, "html.parser")
 
     cards = soup.select("main#measurements article.measurement")
